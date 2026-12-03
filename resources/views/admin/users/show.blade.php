@@ -10,15 +10,14 @@
 
 @section('content')
 @include('partials.flash')
-<div class="card card-primary card-outline">
+<div class="card">
     <div class="card-body">
         <div class="d-flex align-items-center mb-4">
-            <img src="{{ $user->profile_photo_url }}" class="rounded-circle me-3"
-                 style="width:96px;height:96px;object-fit:cover;" alt="Foto">
+            <x-avatar :user="$user" :size="96" class="me-3" />
             <div>
                 <h4 class="mb-1">{{ $user->name }}</h4>
                 <span class="badge text-bg-secondary text-capitalize">{{ $user->role }}</span>
-                <span class="badge text-bg-{{ $user->isActive() ? 'success' : 'danger' }}">{{ $user->status }}</span>
+                <span class="badge text-bg-{{ $user->isActive() ? 'success' : 'danger' }}">{{ $user->isActive() ? 'Aktif' : 'Nonaktif' }}</span>
             </div>
         </div>
 

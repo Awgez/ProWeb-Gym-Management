@@ -29,6 +29,11 @@ class ClassBookingController extends Controller
     // Proses booking kelas
     public function store(Request $request, GymClass $class)
     {
+        // Membership harus aktif (aturan dari Modul 2)
+        if (!auth()->user()->hasActiveMembership()) {
+            return back()->with('error', 'Booking ditolak: membership kamu belum aktif atau sudah kedaluwarsa.');
+        }
+
         if ($class->status !== 'open') {
             return back()->with('error', 'Kelas sudah ditutup.');
         }

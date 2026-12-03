@@ -1,57 +1,33 @@
+<header class="topbar">
+    <button type="button" class="side-toggle" data-side-toggle aria-label="Menu">
+        <i class="bi bi-list"></i>
+    </button>
 
-<nav class="app-header navbar navbar-expand bg-body">
-    <div class="container-fluid">
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
-                    <i class="bi bi-list"></i>
+    <div class="ms-auto dropdown">
+        <button type="button" class="user-btn" data-bs-toggle="dropdown" aria-expanded="false">
+            <x-avatar :user="auth()->user()" :size="30" />
+            <span class="who d-none d-md-block">
+                {{ auth()->user()->name }}
+                <small>{{ auth()->user()->role }}</small>
+            </span>
+            <i class="bi bi-chevron-down small text-muted"></i>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+                <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                    <i class="bi bi-person me-2"></i>Profil
                 </a>
             </li>
-
-            <li class="nav-item d-none d-md-block">
-                <a href="{{ route('dashboard') }}" class="nav-link">
-                    Beranda
-                </a>
-            </li>
-        </ul>
-
-        <ul class="navbar-nav ms-auto">
-            <li class="nav-item dropdown">
-                <a href="#" class="nav-link dropdown-toggle"
-                   data-bs-toggle="dropdown">
-                    <img src="{{ auth()->user()->profile_photo_url }}" alt=""
-                         class="rounded-circle me-1" style="width:24px;height:24px;object-fit:cover;">
-                    <span class="d-none d-md-inline">
-                        {{ auth()->user()->name ?? 'Administrator' }}
-                    </span>
-                </a>
-
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li>
-                        <a class="dropdown-item" href="{{ route('profile.edit') }}">
-                            <i class="bi bi-person me-2"></i>
-                            Profil
-                        </a>
-                    </li>
-
-                    <li>
-                        <hr class="dropdown-divider">
-                    </li>
-
-                    <li>
-                        <form action="{{ route('logout') }}"
-                              method="POST"
-                              class="m-0">
-                            @csrf
-
-                            <button type="submit" class="dropdown-item">
-                                <i class="bi bi-box-arrow-right me-2"></i>
-                                Keluar
-                            </button>
-                        </form>
-                    </li>
-                </ul>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <form action="{{ route('logout') }}" method="POST" class="m-0">
+                    @csrf
+                    <button type="submit" class="dropdown-item">
+                        <i class="bi bi-box-arrow-right me-2"></i>Keluar
+                    </button>
+                </form>
             </li>
         </ul>
     </div>
-</nav>
+</header>

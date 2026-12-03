@@ -6,58 +6,43 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') | {{ config('app.name') }}</title>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css">
-    <link rel="stylesheet" href="{{ asset('adminlte/css/adminlte.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/gym.css') }}">
     @stack('styles')
 </head>
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-<div class="app-wrapper">
+<body>
+<div class="shell">
 
-    @include('layouts.partials.header')
     @include('layouts.partials.sidebar')
+    <div class="side-backdrop" data-side-close></div>
 
-    <main class="app-main">
-        <div class="app-content-header">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <h3 class="mb-0">@yield('page-title')</h3>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-end">
-                            <li class="breadcrumb-item">
-                                <a href="{{ route('dashboard') }}">Beranda</a>
-                            </li>
-                            @yield('breadcrumb')
-                        </ol>
-                    </div>
-                </div>
-            </div>
+    <div class="main">
+        @include('layouts.partials.header')
+
+        <div class="page-head">
+            <h1>@yield('page-title')</h1>
+            <ol class="crumbs">
+                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Beranda</a></li>
+                @yield('breadcrumb')
+            </ol>
         </div>
 
-        <div class="app-content">
-            <div class="container-fluid">
-                @yield('content')
-            </div>
+        <div class="content">
+            @yield('content')
         </div>
-    </main>
 
-    @include('layouts.partials.footer')
+        @include('layouts.partials.footer')
+    </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"></script>
-<script src="{{ asset('adminlte/js/adminlte.min.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const sidebarWrapper = document.querySelector('.sidebar-wrapper');
-        if (sidebarWrapper && window.OverlayScrollbarsGlobal) {
-            OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
-                scrollbars: { theme: 'os-theme-light', autoHide: 'leave', clickScroll: true },
-            });
-        }
+    document.querySelectorAll('[data-side-toggle]').forEach(function (el) {
+        el.addEventListener('click', function () { document.body.classList.toggle('side-open'); });
+    });
+    document.querySelectorAll('[data-side-close]').forEach(function (el) {
+        el.addEventListener('click', function () { document.body.classList.remove('side-open'); });
     });
 </script>
 @stack('scripts')

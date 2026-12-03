@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -39,6 +40,41 @@ class User extends Authenticatable
         ];
     }
 
+    public function memberships(): HasMany
+    {
+        return $this->hasMany(Membership::class);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    /** Membership yang saat ini boleh dipakai (aktif / hampir habis), atau null. */
+    public function usableMembership(): ?Membership
+    {
+        return $this->memberships()
+            ->with('package')
+            ->where('status', 'active')
+            ->whereDate('start_date', '<=', today())
+            ->whereDate('end_date', '>=', today())
+            ->orderByDesc('end_date')
+            ->first();
+    }
+
+    public function hasActiveMembership(): bool
+    {
+        return $this->usableMembership() !== null;
+    }
+
+    /** Membership yang paling relevan untuk ditampilkan di dashboard member. */
+    public function currentMembership(): ?Membership
+    {
+        return $this->usableMembership()
+            ?? $this->memberships()->with('package')->whereIn('status', ['frozen', 'pending'])->latest()->first()
+            ?? $this->memberships()->with('package')->latest()->first();
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
@@ -50,14 +86,21 @@ class User extends Authenticatable
     }
 
     /**
-     * URL foto profil (fallback ke avatar default AdminLTE).
+     * URL foto profil, atau null jika belum upload (tampilkan inisial).
      */
-    public function getProfilePhotoUrlAttribute(): string
+    public function getProfilePhotoUrlAttribute(): ?string
     {
-        if ($this->profile_photo_path) {
-            return Storage::disk('public')->url($this->profile_photo_path);
-        }
+        return $this->profile_photo_path
+            ? Storage::disk('public')->url($this->profile_photo_path)
+            : null;
+    }
 
-        return asset('adminlte/img/avatar.png');
+    public function getInitialsAttribute(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->name)) ?: [];
+        $first = mb_substr($parts[0] ?? '?', 0, 1);
+        $last = count($parts) > 1 ? mb_substr(end($parts), 0, 1) : '';
+
+        return mb_strtoupper($first . $last);
     }
 }

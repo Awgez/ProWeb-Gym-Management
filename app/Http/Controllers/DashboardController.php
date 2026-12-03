@@ -2,17 +2,33 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\StatsService;
+use Illuminate\Http\Request;
+
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request, StatsService $stats)
     {
-        $statistik = [
-            ['label' => 'Member Aktif',  'nilai' => 120, 'ikon' => 'bi-people-fill',      'warna' => 'primary'],
-            ['label' => 'Kelas Minggu Ini', 'nilai' => 18, 'ikon' => 'bi-calendar-event', 'warna' => 'success'],
-            ['label' => 'Check-in Hari Ini', 'nilai' => 42, 'ikon' => 'bi-door-open',     'warna' => 'warning'],
-            ['label' => 'Pembayaran Pending', 'nilai' => 5, 'ikon' => 'bi-receipt',       'warna' => 'danger'],
-        ];
+        $user = $request->user();
 
-        return view('dashboard', compact('statistik'));
+        if ($user->isAdmin()) {
+            $from = today()->subDays(29);
+            $to = today();
+            $data = $stats->report($from, $to);
+
+            return view('dashboard', [
+                'tiles' => $stats->tiles(),
+                'daily' => $data['daily'],
+                'topPackages' => $data['top_packages'],
+                'popularClasses' => $data['popular_classes'],
+            ]);
+        }
+
+        return view('dashboard', [
+            'current' => $user->role === 'member' ? $user->currentMembership() : null,
+            'openPayments' => $user->role === 'member'
+                ? $user->payments()->whereIn('status', ['pending', 'rejected'])->count()
+                : 0,
+        ]);
     }
 }

@@ -13,7 +13,7 @@
 <div class="row">
     {{-- Edit profil --}}
     <div class="col-lg-7">
-        <div class="card card-primary card-outline mb-4">
+        <div class="card mb-4">
             <div class="card-header"><h3 class="card-title">Informasi Profil</h3></div>
 
             <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
@@ -22,8 +22,7 @@
                 <div class="card-body">
 
                     <div class="d-flex align-items-center mb-4">
-                        <img src="{{ $user->profile_photo_url }}" alt="Foto profil"
-                             class="rounded-circle me-3" style="width:80px;height:80px;object-fit:cover;">
+                        <x-avatar :user="$user" :size="80" class="me-3" />
                         <div>
                             <input type="file" name="photo" accept="image/*"
                                    class="form-control @error('photo') is-invalid @enderror">
@@ -64,7 +63,7 @@
                         <div class="col-6"><span class="text-muted">Role:</span>
                             <span class="badge text-bg-secondary text-capitalize">{{ $user->role }}</span></div>
                         <div class="col-6"><span class="text-muted">Status:</span>
-                            <span class="badge text-bg-{{ $user->isActive() ? 'success' : 'danger' }}">{{ $user->status }}</span></div>
+                            <span class="badge text-bg-{{ $user->isActive() ? 'success' : 'danger' }}">{{ $user->isActive() ? 'Aktif' : 'Nonaktif' }}</span></div>
                     </div>
                 </div>
 
@@ -90,7 +89,7 @@
 
     {{-- Ubah password --}}
     <div class="col-lg-5">
-        <div class="card card-warning card-outline mb-4">
+        <div class="card mb-4">
             <div class="card-header"><h3 class="card-title">Ubah Password</h3></div>
 
             <form action="{{ route('profile.password') }}" method="POST">

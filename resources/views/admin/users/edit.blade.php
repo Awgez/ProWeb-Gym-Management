@@ -10,7 +10,7 @@
 
 @section('content')
 @include('partials.flash')
-<div class="card card-primary card-outline">
+<div class="card">
     <form action="{{ route('users.update', $user) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')

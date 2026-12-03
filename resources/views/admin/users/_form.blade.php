@@ -69,8 +69,7 @@
     <div class="col-12 mb-3">
         <label class="form-label">Foto Profil</label>
         @if($isEdit && $user->profile_photo_path)
-            <div class="mb-2"><img src="{{ $user->profile_photo_url }}" class="rounded-circle"
-                 style="width:64px;height:64px;object-fit:cover;"></div>
+            <div class="mb-2"><x-avatar :user="$user" :size="64" /></div>
         @endif
         <input type="file" name="photo" accept="image/*"
                class="form-control @error('photo') is-invalid @enderror">

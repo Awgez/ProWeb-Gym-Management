@@ -63,8 +63,7 @@
                         <tr>
                             <td>{{ $users->firstItem() + $loop->index }}</td>
                             <td>
-                                <img src="{{ $u->profile_photo_url }}" class="rounded-circle me-2"
-                                     style="width:32px;height:32px;object-fit:cover;" alt="">
+                                <x-avatar :user="$u" :size="32" class="me-2" />
                                 {{ $u->name }}
                             </td>
                             <td>{{ $u->email }}</td>
@@ -83,7 +82,7 @@
                                 @if($u->id !== auth()->id())
                                     <form action="{{ route('users.toggle-status', $u) }}" method="POST" class="d-inline">
                                         @csrf @method('PATCH')
-                                        <button class="btn btn-sm btn-{{ $u->isActive() ? 'secondary' : 'success' }}"
+                                        <button class="btn btn-sm btn-{{ $u->isActive() ? 'outline-secondary' : 'success' }}"
                                                 title="{{ $u->isActive() ? 'Nonaktifkan' : 'Aktifkan' }}">
                                             <i class="bi bi-{{ $u->isActive() ? 'person-dash' : 'person-check' }}"></i>
                                         </button>

@@ -157,7 +157,7 @@ class UserModuleTest extends TestCase
 
     public function test_all_pages_render(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Daftar sebagai Member');
+        $this->get('/login')->assertOk()->assertSee('Daftar sebagai member');
         $this->get('/register')->assertOk();
 
         $admin = $this->user('admin');
