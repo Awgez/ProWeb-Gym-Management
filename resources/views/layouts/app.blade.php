@@ -12,37 +12,29 @@
     @stack('styles')
 </head>
 <body>
-<div class="shell">
+<div class="page">
 
-    @include('layouts.partials.sidebar')
-    <div class="side-backdrop" data-side-close></div>
+    @include('layouts.partials.navbar')
 
-    <div class="main">
-        @include('layouts.partials.header')
-
-        <div class="page-head">
-            <h1>@yield('page-title')</h1>
-            <ol class="crumbs">
-                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Beranda</a></li>
-                @yield('breadcrumb')
-            </ol>
-        </div>
-
-        <div class="content">
-            @yield('content')
-        </div>
-
-        @include('layouts.partials.footer')
+    <div class="wrap page-head">
+        <h1>@yield('page-title')</h1>
+        <ol class="crumbs">
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Beranda</a></li>
+            @yield('breadcrumb')
+        </ol>
     </div>
+
+    <main class="wrap content">
+        @yield('content')
+    </main>
+
+    @include('layouts.partials.footer')
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    document.querySelectorAll('[data-side-toggle]').forEach(function (el) {
-        el.addEventListener('click', function () { document.body.classList.toggle('side-open'); });
-    });
-    document.querySelectorAll('[data-side-close]').forEach(function (el) {
-        el.addEventListener('click', function () { document.body.classList.remove('side-open'); });
+    document.querySelectorAll('[data-nav-toggle]').forEach(function (el) {
+        el.addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
     });
 </script>
 @stack('scripts')

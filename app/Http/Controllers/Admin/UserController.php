@@ -55,6 +55,11 @@ class UserController extends Controller
             'status' => ['required', Rule::in(User::STATUSES)],
             'password' => ['required', 'confirmed', Password::min(8)],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ], [
+            'photo.uploaded' => 'Foto gagal diunggah. Ukuran maksimal 2 MB (cek juga batas upload_max_filesize di php.ini).',
+            'photo.max' => 'Ukuran foto maksimal 2 MB.',
+            'photo.mimes' => 'Format foto harus JPG, PNG, atau WEBP.',
+            'photo.image' => 'File harus berupa gambar.',
         ]);
 
         if ($request->hasFile('photo')) {
@@ -94,6 +99,11 @@ class UserController extends Controller
             'status' => ['required', Rule::in(User::STATUSES)],
             'password' => ['nullable', 'confirmed', Password::min(8)],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ], [
+            'photo.uploaded' => 'Foto gagal diunggah. Ukuran maksimal 2 MB (cek juga batas upload_max_filesize di php.ini).',
+            'photo.max' => 'Ukuran foto maksimal 2 MB.',
+            'photo.mimes' => 'Format foto harus JPG, PNG, atau WEBP.',
+            'photo.image' => 'File harus berupa gambar.',
         ]);
 
         // Admin tidak boleh menurunkan role / menonaktifkan akunnya sendiri (anti lockout)

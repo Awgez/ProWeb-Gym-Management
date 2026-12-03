@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
 
 class Payment extends Model
 {
@@ -81,7 +80,7 @@ class Payment extends Model
 
     public function getProofUrlAttribute(): ?string
     {
-        return $this->proof_path ? Storage::disk('public')->url($this->proof_path) : null;
+        return $this->proof_path ? asset('storage/' . $this->proof_path) : null;
     }
 
     public function isOpen(): bool

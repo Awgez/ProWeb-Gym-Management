@@ -10,7 +10,7 @@
         .sheet { max-width: 720px; margin: 24px auto; background: #fff; padding: 40px 44px; border: 1px solid #d9d9d5; }
         .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #18191b; padding-bottom: 18px; }
         .brand { font-family: "Barlow Condensed", Arial, sans-serif; font-weight: 700; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; }
-        .brand i { color: #e4572e; font-style: normal; }
+        .brand i { color: #00873f; font-style: normal; }
         .inv { text-align: right; }
         .inv h1 { font-family: "Barlow Condensed", Arial, sans-serif; margin: 0; font-size: 30px; letter-spacing: .06em; text-transform: uppercase; }
         .meta { display: flex; justify-content: space-between; margin: 24px 0; font-size: 14px; line-height: 1.6; }
@@ -23,8 +23,8 @@
         .stamp { display: inline-block; border: 2px solid; padding: 2px 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; transform: rotate(-4deg); }
         .stamp.paid { color: #2f7d4f; } .stamp.unpaid { color: #b3261e; }
         .actions { max-width: 720px; margin: 16px auto 0; text-align: right; }
-        .actions button { background: #e4572e; color: #fff; border: 0; border-radius: 4px; padding: 8px 18px; font: inherit; font-weight: 600; cursor: pointer; }
-        .actions button:hover { background: #c8461f; }
+        .actions button { background: #00e676; color: #04110a; border: 0; border-radius: 4px; padding: 8px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+        .actions button:hover { background: #5dffa8; }
         .note { margin-top: 32px; padding-top: 14px; border-top: 1px solid #ececea; font-size: 12px; color: #6c6f74; }
         @media print { body { background: #fff; } .sheet { border: 0; margin: 0; max-width: none; } .actions { display: none; } }
     </style>

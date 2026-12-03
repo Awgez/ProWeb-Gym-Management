@@ -89,7 +89,7 @@
                     <label class="form-label">Foto Kelas</label>
                     @if($gymClass->photo)
                         <div class="mb-2">
-          <<form action="{{ route('classes.update', ['class' => $gymClass->id]) }}" method="POST" enctype="multipart/form-data">
+                            <img src="{{ asset('storage/' . $gymClass->photo) }}" alt="{{ $gymClass->name }}"
                                  width="120" class="rounded">
                         </div>
                     @endif

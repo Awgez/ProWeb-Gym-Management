@@ -71,7 +71,7 @@
 
         new Chart(document.getElementById('chartRevenue'), {
             type: 'bar',
-            data: { labels: labels, datasets: [{ data: rows.map(function (r) { return r.revenue; }), backgroundColor: '#e4572e', borderRadius: 2 }] },
+            data: { labels: labels, datasets: [{ data: rows.map(function (r) { return r.revenue; }), backgroundColor: '#00c853', borderRadius: 2 }] },
             options: Object.assign({}, base, {
                 plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return 'Rp ' + c.parsed.y.toLocaleString('id-ID'); } } } },
                 scales: Object.assign({}, base.scales, { y: { beginAtZero: true, grid: { color: '#ececea' }, ticks: { callback: function (v) { return v >= 1000000 ? (v / 1000000) + ' jt' : (v >= 1000 ? (v / 1000) + ' rb' : v); } } } })
@@ -80,7 +80,7 @@
 
         new Chart(document.getElementById('chartVisits'), {
             type: 'line',
-            data: { labels: labels, datasets: [{ data: rows.map(function (r) { return r.visits; }), borderColor: '#18191b', backgroundColor: '#18191b', borderWidth: 2, pointRadius: 2, tension: 0.25 }] },
+            data: { labels: labels, datasets: [{ data: rows.map(function (r) { return r.visits; }), borderColor: '#0b0d0c', backgroundColor: '#0b0d0c', borderWidth: 2, pointRadius: 2, tension: 0.25 }] },
             options: Object.assign({}, base, { scales: Object.assign({}, base.scales, { y: { beginAtZero: true, grid: { color: '#ececea' }, ticks: { precision: 0 } } }) })
         });
     })();

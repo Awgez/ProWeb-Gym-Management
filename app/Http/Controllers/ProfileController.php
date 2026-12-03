@@ -30,6 +30,11 @@ class ProfileController extends Controller
             'phone' => ['nullable', 'string', 'max:30'],
             'address' => ['nullable', 'string', 'max:1000'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ], [
+            'photo.uploaded' => 'Foto gagal diunggah. Ukuran maksimal 2 MB (cek juga batas upload_max_filesize di php.ini).',
+            'photo.max' => 'Ukuran foto maksimal 2 MB.',
+            'photo.mimes' => 'Format foto harus JPG, PNG, atau WEBP.',
+            'photo.image' => 'File harus berupa gambar.',
         ]);
 
         if ($request->hasFile('photo')) {

@@ -57,6 +57,11 @@ class PaymentController extends Controller
         $data = $request->validate([
             'proof' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:3072'],
             'method' => ['nullable', 'in:transfer,qris'],
+        ], [
+            'proof.required' => 'Pilih file bukti pembayaran dulu.',
+            'proof.uploaded' => 'Bukti gagal diunggah. Ukuran maksimal 3 MB (cek juga batas upload_max_filesize di php.ini).',
+            'proof.max' => 'Ukuran bukti maksimal 3 MB.',
+            'proof.mimes' => 'Format bukti harus JPG, PNG, WEBP, atau PDF.',
         ]);
 
         if ($payment->proof_path) {

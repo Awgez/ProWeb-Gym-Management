@@ -278,4 +278,32 @@ class MembershipFlowTest extends TestCase
         $this->seed(\Database\Seeders\DemoDataSeeder::class);   // idempotent
         $this->assertSame(1, Payment::where('user_id', User::where('email', 'budi@gym.com')->value('id'))->count());
     }
+
+    public function test_uploaded_images_render_with_current_host_and_class_edit_shows_photo(): void
+    {
+        // URL gambar memakai host yang sedang dipakai (bukan APP_URL), format path /storage/...
+        $this->member->update(['profile_photo_path' => 'profile-photos/a.jpg']);
+        $this->assertSame(asset('storage/profile-photos/a.jpg'), $this->member->fresh()->profile_photo_url);
+
+        $payment = Membership::enroll($this->member, $this->pkg);
+        $payment->update(['proof_path' => 'payment-proofs/b.png']);
+        $this->assertSame(asset('storage/payment-proofs/b.png'), $payment->fresh()->proof_url);
+
+        $class = \App\Models\GymClass::create([
+            'name' => 'Yoga', 'category' => 'Yoga', 'start_at' => now()->addDay(), 'end_at' => now()->addDay()->addHour(),
+            'quota' => 5, 'status' => 'open', 'photo' => 'classes/c.jpg',
+        ]);
+        $this->actingAs($this->admin)->get("/classes/{$class->id}/edit")
+            ->assertOk()
+            ->assertSee('storage/classes/c.jpg', false)
+            ->assertDontSee('<<form', false);
+    }
+
+    public function test_oversized_upload_shows_clear_message(): void
+    {
+        $this->actingAs($this->member)->put('/profile', [
+            'name' => 'Budi', 'email' => $this->member->email,
+            'photo' => UploadedFile::fake()->image('besar.jpg')->size(3000),
+        ])->assertSessionHasErrors(['photo' => 'Ukuran foto maksimal 2 MB.']);
+    }
 }
