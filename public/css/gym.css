@@ -291,3 +291,8 @@ dl dt { color: var(--g-muted); font-weight: 500; }
     body { background: #fff; }
     .card, .stat { border-color: #ccc; }
 }
+
+/* Tab pill (transfer / QRIS) */
+.nav-pills { --bs-nav-pills-link-active-bg: var(--g-accent); --bs-nav-pills-link-active-color: #04110a; --bs-nav-link-color: var(--g-accent-dark); --bs-nav-link-hover-color: var(--g-accent-dark); }
+.nav-pills .nav-link { font-weight: 600; border-radius: var(--g-radius); }
+.nav-pills .nav-link:not(.active):hover { background: var(--g-accent-soft); }

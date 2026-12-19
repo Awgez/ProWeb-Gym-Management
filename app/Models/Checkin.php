@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Checkin extends Model
 {
-    protected $fillable = ['user_id', 'membership_id', 'checked_in_at', 'note', 'recorded_by'];
+    protected $fillable = ['user_id', 'membership_id', 'checked_in_at', 'note', 'source', 'recorded_by'];
 
     protected function casts(): array
     {

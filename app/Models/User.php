@@ -74,6 +74,29 @@ class User extends Authenticatable
             ?? $this->memberships()->with('package')->latest()->first();
     }
 
+    /**
+     * Kode check-in pribadi (dipakai sebagai isi QR). Berganti tiap hari supaya
+     * tangkapan layar kemarin tidak bisa dipakai lagi.
+     */
+    public function checkinCode(?\Carbon\Carbon $date = null): string
+    {
+        $date ??= today();
+        $sig = strtoupper(substr(hash_hmac('sha256', "checkin|{$this->id}|{$date->toDateString()}", config('app.key')), 0, 8));
+
+        return "GYM-{$this->id}-{$sig}";
+    }
+
+    /** Cari member dari kode check-in hari ini; null jika tidak valid. */
+    public static function findByCheckinCode(string $code): ?self
+    {
+        if (!preg_match('/^GYM-(\d+)-([A-F0-9]{8})$/', strtoupper(trim($code)), $m)) {
+            return null;
+        }
+        $user = static::where('role', 'member')->find((int) $m[1]);
+
+        return $user && hash_equals($user->checkinCode(), strtoupper(trim($code))) ? $user : null;
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

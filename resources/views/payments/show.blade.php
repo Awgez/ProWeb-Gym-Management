@@ -52,10 +52,38 @@
             <div class="card-header"><h3 class="card-title">Bukti Pembayaran</h3></div>
             <div class="card-body">
                 @if($payment->isOpen())
-                    <div class="bg-light rounded p-3 mb-3 small">
-                        Transfer <strong>@rupiah($payment->amount)</strong> ke
-                        <strong>{{ config('gym.bank.name') }} {{ config('gym.bank.number') }}</strong>
-                        a.n. {{ config('gym.bank.holder') }}, lalu unggah bukti di bawah.
+                    @php $tabQris = $payment->method === 'qris'; @endphp
+                    <ul class="nav nav-pills mb-3" role="tablist">
+                        <li class="nav-item"><button type="button" class="nav-link {{ $tabQris ? '' : 'active' }}" data-bs-toggle="pill" data-bs-target="#payTransfer"><i class="bi bi-bank me-1"></i>Transfer Bank</button></li>
+                        <li class="nav-item"><button type="button" class="nav-link {{ $tabQris ? 'active' : '' }}" data-bs-toggle="pill" data-bs-target="#payQris"><i class="bi bi-qr-code me-1"></i>QRIS</button></li>
+                    </ul>
+                    <div class="tab-content mb-3">
+                        <div class="tab-pane fade {{ $tabQris ? '' : 'show active' }}" id="payTransfer">
+                            <div class="bg-light rounded p-3 small">
+                                Transfer <strong>@rupiah($payment->amount)</strong> ke
+                                <strong>{{ config('gym.bank.name') }} {{ config('gym.bank.number') }}</strong>
+                                a.n. {{ config('gym.bank.holder') }}, lalu unggah bukti di bawah.
+                            </div>
+                        </div>
+                        <div class="tab-pane fade {{ $tabQris ? 'show active' : '' }}" id="payQris">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-auto">
+                                    <div class="d-inline-block bg-white p-3 rounded border"><x-qr :text="$qrisPayload" :size="190" /></div>
+                                </div>
+                                <div class="col">
+                                    <div class="small text-muted">Scan dengan aplikasi bank atau e-wallet apa pun yang mendukung QRIS.</div>
+                                    <div class="fs-4 fw-semibold my-1">@rupiah($payment->amount)</div>
+                                    <div class="small">{{ config('gym.qris.merchant') }} &middot; {{ strtoupper(config('gym.qris.city')) }}</div>
+                                    <div class="small text-muted mt-2">Setelah membayar, simpan bukti dan unggah di bawah (pilih metode QRIS).</div>
+                                    @if($qrisDemo)
+                                        <div class="alert alert-warning py-2 px-3 small mt-3 mb-0">
+                                            <i class="bi bi-exclamation-triangle me-1"></i><strong>Mode demo:</strong> QR ini contoh, bukan merchant asli, jadi tidak bisa dibayar.
+                                            Isi <code>GYM_QRIS_PAYLOAD</code> di <code>.env</code> dengan QRIS merchant asli.
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 @endif
 

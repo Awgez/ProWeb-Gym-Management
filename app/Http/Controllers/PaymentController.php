@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
+use App\Support\Qris;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -42,6 +43,9 @@ class PaymentController extends Controller
         return view('payments.show', [
             'payment' => $payment->load(['user', 'membership.package', 'verifier']),
             'methods' => Payment::METHODS,
+            // QRIS dinamis (nominal sudah terisi) — hanya untuk transaksi yang masih terbuka
+            'qrisPayload' => $payment->isOpen() ? Qris::dynamic((int) $payment->amount) : null,
+            'qrisDemo' => Qris::isDemo(),
         ]);
     }
 

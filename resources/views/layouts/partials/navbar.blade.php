@@ -24,6 +24,7 @@
             ['Paket', 'member.packages.index', ['member.packages.*']],
             ['Keanggotaan', 'member.memberships.index', ['member.memberships.*']],
             ['Pembayaran', 'payments.index', ['payments.*']],
+            ['Check-in', 'member.checkin.index', ['member.checkin.*']],
             ['Kelas', null, [], [
                 ['Booking Kelas', 'member.classes.index', ['member.classes.*'], 'bi-calendar-check'],
                 ['Riwayat Booking', 'member.bookings.history', ['member.bookings.history'], 'bi-clock-history'],

@@ -69,6 +69,7 @@
                     <div class="card-header"><h3 class="card-title">Menu Cepat</h3></div>
                     <div class="card-body d-grid gap-2">
                         <a href="{{ route('member.classes.index') }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Booking Kelas</a>
+                        <a href="{{ route('member.checkin.index') }}" class="btn btn-primary"><i class="bi bi-door-open me-1"></i>Check-in</a>
                         <a href="{{ route('member.packages.index') }}" class="btn btn-outline-secondary"><i class="bi bi-card-checklist me-1"></i>Paket Membership</a>
                         <a href="{{ route('payments.index') }}" class="btn btn-outline-secondary"><i class="bi bi-receipt me-1"></i>Pembayaran</a>
                     </div>

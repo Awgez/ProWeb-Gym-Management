@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\MembershipController;
 use App\Http\Controllers\Admin\CheckinController;
+use App\Http\Controllers\Member\CheckinController as MemberCheckinController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Member\PackageController as MemberPackageController;
 use App\Http\Controllers\PaymentController;
@@ -70,6 +71,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/payments/{payment}/cancel', [PaymentController::class, 'cancel'])->name('payments.cancel');
 
         // Check-in & Laporan (Modul 5)
+        Route::post('/checkins/scan', [CheckinController::class, 'scan'])->name('checkins.scan');
         Route::resource('checkins', CheckinController::class)->except(['show', 'create']);
         Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
         Route::post('/reports', [ReportController::class, 'store'])->name('reports.store');
@@ -98,6 +100,10 @@ Route::middleware('role:member')->group(function () {
     Route::get('/member/packages', [MemberPackageController::class, 'index'])->name('member.packages.index');
     Route::post('/member/packages/{package}/buy', [MemberPackageController::class, 'buy'])->name('member.packages.buy');
     Route::get('/member/memberships', [MemberPackageController::class, 'memberships'])->name('member.memberships.index');
+
+    // Check-in member (kode QR + check-in mandiri)
+    Route::get('/member/checkin', [MemberCheckinController::class, 'index'])->name('member.checkin.index');
+    Route::post('/member/checkin', [MemberCheckinController::class, 'store'])->name('member.checkin.store');
 
     // Melihat daftar kelas
     Route::get('/member/classes', [ClassBookingController::class, 'index'])

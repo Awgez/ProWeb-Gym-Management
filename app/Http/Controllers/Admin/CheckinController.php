@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Checkin;
 use App\Models\User;
+use App\Services\CheckinService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -14,6 +15,10 @@ use Illuminate\Http\Request;
  */
 class CheckinController extends Controller
 {
+    public function __construct(private CheckinService $service)
+    {
+    }
+
     public function index(Request $request)
     {
         $date = $request->filled('date') ? Carbon::parse($request->date) : today();
@@ -38,21 +43,33 @@ class CheckinController extends Controller
         $member = User::where('role', 'member')->findOrFail($data['user_id']);
         $at = isset($data['checked_in_at']) ? Carbon::parse($data['checked_in_at']) : now();
 
-        [$membership, $error] = $this->check($member, $at);
+        [$checkin, $error] = $this->service->record($member, 'admin', $request->user()->id, $at, $data['note'] ?? null);
         if ($error) {
             return back()->withInput()->with('error', $error);
         }
 
-        Checkin::create([
-            'user_id' => $member->id,
-            'membership_id' => $membership->id,
-            'checked_in_at' => $at,
-            'note' => $data['note'] ?? null,
-            'recorded_by' => $request->user()->id,
-        ]);
-
         return redirect()->route('checkins.index', ['date' => $at->toDateString()])
             ->with('success', "Check-in {$member->name} tercatat.");
+    }
+
+    /** Petugas memindai / mengetik kode QR milik member. */
+    public function scan(Request $request)
+    {
+        $request->validate(['code' => ['required', 'string', 'max:40']], [
+            'code.required' => 'Masukkan atau pindai kode member dulu.',
+        ]);
+
+        $member = User::findByCheckinCode($request->code);
+        if (!$member) {
+            return back()->with('error', 'Kode tidak valid atau sudah kedaluwarsa. Minta member membuka ulang halaman Check-in miliknya.');
+        }
+
+        [$checkin, $error] = $this->service->record($member, 'scan', $request->user()->id);
+        if ($error) {
+            return back()->with('error', $error);
+        }
+
+        return back()->with('success', "Check-in {$member->name} tercatat ({$checkin->membership->package->name}).");
     }
 
     public function edit(Checkin $checkin)
@@ -106,42 +123,9 @@ class CheckinController extends Controller
         return User::where('role', 'member')->where('status', 'active')->orderBy('name')->get();
     }
 
-    /**
-     * Cek otomatis keaktifan membership.
-     * @return array{0: ?\App\Models\Membership, 1: ?string} [membership, pesan error]
-     */
+    /** @return array{0: ?\App\Models\Membership, 1: ?string} */
     private function check(User $member, Carbon $at, ?int $ignoreId = null): array
     {
-        $membership = $member->memberships()
-            ->with('package')
-            ->where('status', 'active')
-            ->whereDate('start_date', '<=', $at)
-            ->whereDate('end_date', '>=', $at)
-            ->orderByDesc('end_date')
-            ->first();
-
-        if (!$membership) {
-            $latest = $member->memberships()->latest()->first();
-            $why = match (true) {
-                !$latest => 'belum punya membership',
-                $latest->status === 'pending' => 'membership masih menunggu pembayaran',
-                $latest->status === 'frozen' => 'membership sedang dibekukan',
-                $latest->status === 'cancelled' => 'membership dibatalkan',
-                default => 'membership sudah kedaluwarsa',
-            };
-
-            return [null, "Check-in ditolak: {$member->name} {$why}."];
-        }
-
-        $duplicate = Checkin::where('user_id', $member->id)
-            ->whereDate('checked_in_at', $at)
-            ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
-            ->exists();
-
-        if ($duplicate) {
-            return [null, "{$member->name} sudah check-in pada tanggal tersebut."];
-        }
-
-        return [$membership, null];
+        return $this->service->check($member, $at, $ignoreId);
     }
 }
